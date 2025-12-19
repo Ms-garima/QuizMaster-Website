@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz questions</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Test Zone,{{name}} !</h2>
+            </div>
+            
+        </section>
+
+        
+        <section class="card-container">
+            <div class="quiz-card">    
+                {% if quiz and quiz.questions %}
+                    <h2>Quiz: {{ quiz.name }}</h2>
+        
+                    <table>
+                        <tr>
+                            <th>Q.ID</th>
+                            <th>Question</th>
+                            <th>Options</th>
+                            <th>Correct Answer</th>
+                            <th>Edit</th>
+                        </tr>
+                        
+                        {% for q in quiz.questions %}
+                            <tr>
+                                <td>{{ q.id }}</td>
+                                <td>{{ q.statment }} <br>
+                                    {% if q.pic_url %}
+                                    <img src="{{ url_for('static', filename=q.pic_url) }}" alt="Question Image" width="150">
+                                    {% endif %}
+                                </td>                                
+                                <td>
+                                    {{ q.opt_1 }}<br><br> 
+                                    {{ q.opt_2 }}<br><br> 
+                                    {{ q.opt_3 }}<br><br> 
+                                    {{ q.opt_4 }}
+                                </td>
+                                <td>{{ q.answer }}</td>
+                                <td><a href="/edit_ques/{{q.id}}/{{name}}" class="quiz-icon">Edit</a></td>
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <h3>Oops! No questions found for this quiz.</h3>
+                {% endif %}
+            </div>
+        </section>
+        
+        
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+    
+</body>
+</html>

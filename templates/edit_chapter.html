@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit chapter</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            
+        </div>
+    </header>
+
+    
+   
+    <main>
+        <div class="container">
+            {% if chapter %}
+            <h1>Edit chapter</h1>
+            <form action="/edit_chapter/{{chapter.id}}/{{name}}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Chapter Name:</label>
+                    <input type="text" id="name" name="name" value="{{chapter.name}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <input type="text" id="description" name="description" value="{{chapter.description}}">
+                </div>
+                
+                <button type="submit">Submit</button>
+                <section class="quiz-section">
+                    <a href="/del_chapter/{{chapter.id}}/{{name}}" type="button" class="quiz-icon">Delete</a>
+                    <a href="/admin/{{name}}" type="button" class="quiz-icon">Cancel</a>
+                </section>
+            </form>
+            {%endif%}
+        </div>
+            
+            
+        </div>
+    </main>
+   
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+   
+
+    
+</body>
+</html>

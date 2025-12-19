@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Results time! {{name}}</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+        </section>
+        <section class="quiz-section">
+            <div class="quiz-icon"> Report card</div>
+        </section>
+        
+        <section class="card-container">
+            
+            <div class="quiz-card">   
+                
+                <table>
+                    <tr>
+                        <th>Score ID</th>
+                        <th>Subject</th>
+                        <th>Chapter</th>
+                        <th>Quiz Name</th>
+                        <th>Total Marks</th>
+                        <th>Marks Obtained</th>
+                    </tr>
+            
+                    {% if scores %}
+                        {% for score in scores %}
+                            <tr>
+                                <td>{{score.id}}</td>
+                                <td>{{ score.quiz.chapter.subject.name }}</td>
+                                <td>{{ score.quiz.chapter.name }}</td>
+                                <td>{{ score.quiz.name }}</td>
+                                <td>{{ score.quiz.t_marks }}</td>
+                                <td>{{ score.marks }}</td>
+                            </tr>
+                        {% endfor %}
+                        {%else%}
+                        <h3>Oops! No Report to show to show here</h3>
+                    {%endif%}
+                </table>
+                        
+                    
+
+            </div>
+              
+        </section>
+        
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+
+    
+</body>
+</html>

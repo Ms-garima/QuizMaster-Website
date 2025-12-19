@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users details</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    <li><a href="/admin/{{name}}" >Home</a></li>
+                    <li><a href="/students/{{name}}" class="active">User</a></li>
+                    <li><a href="/a_quiz/{{name}}" >Quiz</a></li>
+                    <li><a href="/a_summary/{{name}}">Summary</a></li>
+                    <li><a href="/login">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Welcome! {{name}}</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+        </section>
+        <section class="quiz-section">
+            <div class="quiz-icon"> Students user</div>
+        </section>
+        
+        <section class="card-container">
+            
+            <div class="quiz-card">   
+                {%if user%}
+                    <table>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>E-mail</th>
+                            <th>phone no.</th>
+                            <th>Exam</th>
+                            <th>Delete user</th>
+                        </tr>
+                        {%for u in user %}
+                                <tr>
+                                    <td>{{ u.id }}</td>
+                                    <td>{{ u.name }}</td>
+                                    <td>{{ u.email }}</td>
+                                    <td>{{ u.phone }}</td>
+                                    <td>{{ u.exam }}</td>
+                                    <td><a href= "/del_user/{{ u.id }}/{{ name }}" class="quiz-icon">Delet user</a></td>
+                                </tr>
+                        {% endfor %}
+                        {%else%}
+                        <h3>Oops! No quiz to show here</h3>
+                {% endif %}
+                    </table>
+                        
+                   
+
+            </div>
+              
+        </section>
+        
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+
+    
+</body>
+</html>

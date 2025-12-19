@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit subject</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            
+        </div>
+    </header>
+
+    
+
+    <main>
+        
+        <div class="container">
+            {%if subject%}
+            <h1>Edit subject</h1>
+            <form action="/edit_subject/{{subject.id}}/{{name}}" method="POST">
+                <div class="form-group">
+                    <label for="name">Subject Name:</label>
+                    <input type="text" id="name" name="name" value="{{subject.name}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <input type="text" id="description" name="description" value="{{subject.description}}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="exam">Exam:</label>
+                    <select id="exam" name="exam" value="{{subject.exam}}">
+                        <option value="">Select Exam</option>
+                        <option value="NEET" {% if subject.exam == "NEET" %}selected{% endif %}>NEET</option>
+                        <option value="JEE" {% if subject.exam == "JEE" %}selected{% endif %}>JEE</option>
+                        <option value="CAT" {% if subject.exam == "CAT" %}selected{% endif %}>CAT</option>
+                        <option value="SSC" {% if subject.exam == "SSC" %}selected{% endif %}>SSC</option>
+                        <option value="GATE" {% if subject.exam == "GATE" %}selected{% endif %}>GATE</option>
+                        <option value="CUET" {% if subject.exam == "CUET" %}selected{% endif %}>CUET</option>
+                    </select>
+                </div>
+                
+                
+                <button type="submit">Save Changes</button>
+                <section class="quiz-section">
+                    <a href="/del_subject/{{subject.id}}/{{name}}" type="button" class="quiz-icon">Delete</a>
+                    <a href="/admin/{{name}}" type="button" class="quiz-icon">Cancel</a>
+                    
+                </section>
+                
+            </form>
+        {%endif%}    
+        </div>
+            
+            
+        </div>
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+   
+
+    
+</body>
+</html>

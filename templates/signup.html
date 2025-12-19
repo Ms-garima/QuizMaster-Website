@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup-OneSpot</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            
+        </div>
+    </header>
+
+    
+
+    <main>
+        <div class="container">
+            <h1>Welcome! User</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form action="/signup" method="POST">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Write your full name"required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email id:</label>
+                    <input type="email" id="email" name="email" placeholder="Write your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone number:</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Write your 10-digit mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="set your password"required>
+                </div>
+                <div class="form-group">
+                    <label for="exam">Exam:</label>
+                    <select id="exam" name="exam" required>
+                        <option value="">Select Exam</option>
+                        <option value="NEET">NEET</option>
+                        <option value="JEE">JEE</option>
+                        <option value="CAT">CAT</option>
+                        <option value="SSC">SSC</option>
+                        <option value="GATE">GATE</option>
+                        <option value="CUET">CUET</option>
+                    </select>
+                </div>
+                <div class="links">
+                    <a href="/login">Existing user? Login</a><br><br>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+            
+            
+        </div>
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+   
+
+    
+</body>
+</html>

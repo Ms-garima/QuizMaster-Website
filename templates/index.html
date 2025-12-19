@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneSpot</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    <li><a href="/login" >login</a></li>
+                    <li><a href="/signup">signup</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Welcome! Student</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+        </section>
+        <section class="offer-container">
+            <h3>We Offer</h3>
+            <div >
+                <div class="exam-box">
+                    <img src="/static/neet.png" alt="neet"><br>
+                    <b>NEET</b>
+                </div>
+                <div class="exam-box">
+                    <img src="/static/jee.png" alt="jee"><br>
+                    <b>JEE</b>
+                </div>
+                <div class="exam-box">
+                    <img src="/static/cat.png" alt="cat"><br>
+                    <b>CAT</b>
+                </div>
+                
+            </div>
+            <div >
+                <div class="exam-box">
+                    <img src="/static/ssc.png" alt="ssc"><br>
+                    <b>SSC</b>
+                </div>
+                <div class="exam-box">
+                    <img src="/static/gate.png" alt="gate"><br>
+                    <b>GATE</b>
+                </div>
+                <div class="exam-box">
+                    <img src="/static/cuet.png" alt="cuet"><br>
+                    <b>CUET</b>
+                </div>
+            </div>
+        </section>
+        
+        <section class="features-container">
+            <div class="feature">
+                <h3>Daily Quizzes</h3>
+            </div>
+            <div class="feature">
+                <h3>100+ Subjects</h3>
+            </div>
+            <div class="feature">
+                <h3>1000+ Chapters</h3>
+            </div>
+        </section>            
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+    
+</body>
+</html>

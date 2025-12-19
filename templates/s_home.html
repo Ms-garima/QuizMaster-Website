@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home-OneSpot</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    <li><a href="/user/{{name}}" class="active">Home</a></li>
+                    <li><a href="/score/{{name}}">Score</a></li>
+                    <li><a href="/s_summary/{{name}}">Summary</a></li>
+                    <li><a href="/login">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Welcome! {{name}}</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+
+        </section>
+        <section class="quiz-section">
+            <div class="quiz-icon"> Upcoming QUIZ</div>
+        </section>
+        
+        <section class="card-container">
+            
+            <div class="quiz-card">   
+                <h2>Quizzes</h2> 
+                {%if chapter%}
+                    <table>
+                        <tr>
+                            <th>Q.ID</th>
+                            <th>Chapter</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Duration</th>
+                            <th>Total Questions</th>
+                            <th>Start Test</th>
+                        </tr>
+                    {% for ch in chapter %}
+                        {% if ch.quizzes %}
+                            {% for q in ch.quizzes %}
+                                <tr>
+                                    <td>{{q.id}}</td>
+                                    <td>{{ ch.name }}</td>
+                                    <td>{{ q.name }}</td>
+                                    <td>{{ q.date }}</td>
+                                    <td>{{ q.duration }}</td>
+                                    <td>{{ q.questions|length }}</td>
+                                    <td><a href= "/s_quiz/{{q.id}}/{{name}}" class="quiz-icon">Start</a></td>
+                                </tr>
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}    
+                    </table>
+                        
+                    {%else%}
+                    <h3>Oops! No quiz to show here</h3>
+                {%endif%}
+
+            </div>
+              
+        </section>
+        
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    {% if quiz %}
+                    <div id="timer-box">
+                        <h3>Time Remaining: <span id="timer">00:00</span></h3>
+                    </div>         
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="card-container">  
+            <div class="quote-box">
+                
+                    <h2 id="welcome-message">{{ quiz.chapter.name }}</h2> 
+                </div>    
+                
+            </section>
+    
+            <form id="quiz-form" action="/submit_quiz/{{ quiz.id }}/{{ name }}" method="POST">
+                {% if quiz.questions %}
+                    {% for q in quiz.questions %}
+                    <section class="card-container">
+                        <div class="quiz-card">    
+                            <p>{{ q.statment }}</p><br>
+                            {% if q.pic_url %}
+                                    <img src="{{ url_for('static', filename=q.pic_url) }}" alt="Question Image" width="150">
+                            {% endif %}
+                            <div class="options">
+                                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.opt_1 }}"> {{ q.opt_1 }} </label><br>
+                                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.opt_2 }}"> {{ q.opt_2 }} </label><br>
+                                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.opt_3 }}"> {{ q.opt_3 }} </label><br>
+                                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.opt_4 }}"> {{ q.opt_4 }} </label>
+                            </div>
+                        </div>
+                    </section>
+                    {% endfor %}
+                {% else %}
+                    <h3>Oops! No questions available for this quiz.</h3>
+                {% endif %}
+
+                <button type="submit">Submit</button>
+            </form>
+        {% endif %}
+    </main>
+    
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+    
+</body>
+</html>
+
+
+<script>
+    let minutes = parseInt("{{ quiz.duration }}"); // check if valid number
+    let seconds = 0; // Start with 0 sec
+    function updateTimer() {
+        document.getElementById("timer").innerText =
+            (minutes < 10 ? "0" : "") + minutes + ":" +
+            (seconds < 10 ? "0" : "") + seconds;
+    }
+
+    function countdown() {
+        updateTimer();
+        if (minutes === 0 && seconds === 0) {
+            document.getElementById("quiz-form").submit(); // Auto-submit
+        } else {
+            if (seconds === 0) {
+                minutes--;
+                seconds = 59;
+            } else {
+                seconds--;
+            }
+            setTimeout(countdown, 1000);
+        }
+    }
+
+    updateTimer();
+    countdown();
+</script>

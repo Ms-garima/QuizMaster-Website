@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Questions</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            
+        </div>
+    </header>
+
+    
+
+    <main>
+        <div class="container">
+            <h1>Add a new Question</h1>
+            <form action="#" enctype="multipart/form-data" method="POST">
+                <div class="form-group">
+                    <label for="q_id">Quiz ID</label>
+                    <input type="number" id="q_id" name="q_id" value="{{q_id}}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="statment">statment:</label>
+                    <input type="text" id="statment" name="statment" placeholder="Write question statment" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="q_pic">statment:</label>
+                    <input type="file" id="q_pic" name="q_pic" placeholder="upload question images" >
+                </div>
+
+                <div class="form-group">
+                    <label for="option1">option 1:</label>
+                    <input type="text" id="option1" name="option1" placeholder="Write option1"required>
+                </div>
+
+                <div class="form-group">
+                    <label for="option2">option 2:</label>
+                    <input type="text" id="option2" name="option2" placeholder="Write option2"required>
+                </div>
+
+                <div class="form-group">
+                    <label for="option3">option 3:</label>
+                    <input type="text" id="option3" name="option3" placeholder="Write option3"required>
+                </div>
+
+                <div class="form-group">
+                    <label for="option4">option 4:</label>
+                    <input type="text" id="option4" name="option4" placeholder="Write option4"required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ans">Answer:</label>
+                    <input type="text" id="ans" name="ans" placeholder="Write answer"required>
+                </div>
+                
+                <button type="submit">Submit</button>
+                <section class="quiz-section">
+                    <a href="/a_review/{{name}}" type="button" class="quiz-icon">Cancel</a>
+                </section>
+            </form>
+        </div>
+            
+            
+        </div>
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+   
+
+    
+</body>
+</html>

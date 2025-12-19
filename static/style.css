@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    width: 100%;
+    background-color: #012a5b;
+    color: #fff;
+    padding: 1rem;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.navbar nav ul li {
+    margin: 0 1rem;
+}
+
+.navbar nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar nav ul li a.active {
+    border-bottom: 2px solid #fff;
+    padding-bottom: 0.2rem;
+}
+
+main {
+    width: 100%;
+    flex: 1;
+    padding: 2rem;
+    background-color: #f4f4f4;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+}
+
+.quote-box {
+    background-color: #012a5b;
+    color: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 70%;
+    height: 100px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+.quote-box h2 {
+    margin: 0.1; /* Remove extra margin */
+}
+
+/* card css */
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between; 
+}
+
+.card {
+    background-color: #012a5b; 
+    color: #fff;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 20px;
+    width: 500px; 
+    position: relative; 
+}
+
+.quiz-card{
+    background-color: #012a5b; 
+    color: #fff;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 20px;
+    width: 97%; 
+    position: relative; 
+}
+.card h2 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+table, th, td {
+    border: 1px solid black;
+  }
+
+th, td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+}  
+
+
+.quiz-section {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.quiz-icon {
+    background-color: #ffba00;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-right: 1rem;
+}
+
+footer {
+    background-color: #012a5b;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+/* score css */
+
+.search-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    /* padding: 30px; */
+}
+
+
+#search-by {
+    padding: 8px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#search-input {
+    padding: 20px;
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 4000px;
+    height: 40px;
+}
+
+#search-button {
+    margin: 20px;
+    width: 500px;
+    height: 40px;
+    background-color: #012a5b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+/* login css */
+
+
+
+.container {
+    width: 550px;
+    margin: 10px auto;
+    padding: 70px;
+    background-color: #012a5b; /* Slightly lighter blue */
+    border-radius: 5px;
+    color: #fff;
+}
+
+h1, h3 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+/* links on admin */
+.link:link {
+    color: #fff;
+    background-color: transparent;
+    text-decoration: none;
+  }
+  .link:visited {
+    color: white;
+    background-color: transparent;
+    text-decoration: none;
+  }
+  .link:hover {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+  }
+
+
+
+
+.links {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.links a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+button {
+    background-color: #fff; /* Blue button color */
+    /* color: #012a5b; */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* signup css */
+
+#exam {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+/* index css */
+
+.offer-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.offer-container h3 {
+    margin-bottom: 20px;
+}
+
+.exam-box {
+    display: inline-block;
+    background-color: #012a5b; /* Blue button color */
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    margin: 10px;
+    cursor: default; /* Remove cursor pointer */
+}
+
+.exam-box img {
+    max-width: 50px; /* Adjust image size  */
+    margin-bottom: 10px; 
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.feature {
+    background-color: #012a5b;
+    color: #fff;
+    padding: 30px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* alert message css */
+
+.alert-error {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}

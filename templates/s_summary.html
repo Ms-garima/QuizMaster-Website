@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary-OneSpot</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    
+                    <li><a href="/user/{{name}}" >Home</a></li>
+                    <li><a href="/score/{{name}}">Score</a></li>
+                    <li><a href="/s_summary/{{name}}" class="active">Summary</a></li>
+                    <li><a href="/login">Logout</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Welcome! {{name}}</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+        
+        </section>
+
+        <section class="quiz-section">
+            <div class="quiz-icon"> Summary </div>          
+        </section>
+        <section class="card-container">
+
+            <div class="card">
+                <h2>Toppers </h2> 
+                <img src="{{ url_for('static', filename='graphs/top_performers.jpeg') }}" alt="Top Performing Users" width="450" height="450">
+            </div>
+
+            <div class="card">
+                <h2>Chapter Based Performance </h2> 
+                <img src="{{ url_for('static', filename='/graphs/highest_chapter_scores.jpeg') }}" alt="Quiz Difficulty Analysis" width="450" height="450">
+            </div>
+
+            <div class="card">
+                <h2>Chapter based performance </h2> 
+                <img src="{{ url_for('static', filename='/graphs/chapter_performance.jpeg') }}" alt="Subject-Wise Quiz Attempts" width="450" height="450">
+            </div>
+
+            <div class="card">
+                <h2>Subject based performance </h2> 
+                <img src="{{ url_for('static', filename='/graphs/subject_performance.jpeg') }}" alt="Chapter Performance Analysis" width="450" height="450">
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">OneSpot</div>
+            <nav>
+                <ul>
+                    
+                    <li><a href="/admin/{{name}}" class="active">Home</a></li>
+                    <li><a href="/students/{{name}}" >User</a></li>
+                    <li><a href="/a_quiz/{{name}}" >Quiz</a></li>
+                    <li><a href="/a_summary/{{name}}">Summary</a></li>
+                    <li><a href="/login">Logout</a></li>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome-section">  
+            <div class="quote-box">
+                <h2 id="welcome-message">Welcome! {{name}}</h2>
+                <div class="quote" id="quote">"Success is the sum of small efforts, repeated day in and day out." - Robert Collier</div>
+            </div>
+
+        </section>
+
+        <form class="search-container" method="POST" action="/search/{{name}}"> 
+            <input type="text" id="search-input" placeholder="Search by subject or chapter name" name = "search_term">
+            <button id="search-button" type="submit">Search</button>
+            <a href="/admin/{{name}}" type="button" class="quiz-icon">Back</a>
+        </form>
+
+        <section class="quiz-section">
+            <a href="/addsubject/{{name}}" type="button" class="quiz-icon">Add subjects</a>         
+        </section>
+        {%if subject%}
+        <section class="card-container">
+            {%for sub in subject%}
+            <div class="card">
+                <p>{{sub.exam}}</p>
+                <h2><a href="/edit_subject/{{sub.id}}/{{name}}" class="link">{{sub.name}}</a></h2> 
+                {%if sub.chapters%}
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Total quizzes</th>
+                        </tr>
+                        {%for ch in sub.chapters%}
+                            <tr>
+                                <td>{{ch.id}}</td>
+                                <td><a href="/edit_chapter/{{ch.id}}/{{name}}" class="link">{{ch.name}}</a></td>
+                                <td>{{ ch.quizzes|length }}</td>
+
+                            </tr>
+                        {%endfor%}    
+                    </table>
+                        
+                {%else%}
+                    <h3>Oops! No chapter to show here</h3>
+                {%endif%}
+                <section class="quiz-section">
+                    <a href="/addchapter/{{ sub.id }}/{{ name }}"  class="quiz-icon">Add Chapter</a>
+                </section>
+            </div>
+            {%endfor%}    
+        </section>
+        {%else%}
+        <h3 >Oops! No subject to show here</h3>
+        {%endif%}
+    </main>
+
+    <footer>
+        <div>Copyright | Garima kumari | 2025</div>
+    </footer>
+
+    <script>
+        const quotes = [
+            '"Success is the sum of small efforts, repeated day in and day out." - Robert Collier',
+            '"The future depends on what you do today." - Mahatma Gandhi',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"Education is the passport to the future, for tomorrow belongs to those who prepare for it today." - Malcolm X',
+            '"The only way to do great work is to love what you do." - Steve Jobs',
+            '"Believe you can and you are halfway there." - Theodore Roosevelt',
+            '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt'
+        ];
+
+        let quoteIndex = 0;
+        const quoteElement = document.getElementById('quote');
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+        }, 5000);
+    </script>
+
+    
+</body>
+</html>
